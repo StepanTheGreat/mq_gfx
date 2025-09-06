@@ -3,10 +3,11 @@
 use std::time::Instant;
 
 use bytemuck::{Pod, Zeroable};
+use miniquad as mq;
 
 use miniquad::conf::Conf;
 use mq_gfx::{
-    Bindings, Buffer, BufferInit, DynMeshCPU, GraphicsContext, Pipeline, UVec2, Uniforms, Vertex, make_mesh, mq
+    Bindings, Buffer, BufferInit, DynMeshCPU, GraphicsContext, Pipeline, UVec2, Uniforms, Vertex, make_mesh
 };
 
 #[repr(C)]

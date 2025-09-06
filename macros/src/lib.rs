@@ -35,7 +35,7 @@ pub fn derive_uniforms(input: TokenStream) -> TokenStream {
                 let count = tokens.next().unwrap();
 
                 uniforms.push(quote! {
-                    mq::UniformDesc::new(#name, <#ty>::UNIFORM_FORMAT).array(#count)
+                    miniquad::UniformDesc::new(#name, <#ty>::UNIFORM_FORMAT).array(#count)
                 })
             },
             TokenTree::Ident(ty) => {
@@ -47,7 +47,7 @@ pub fn derive_uniforms(input: TokenStream) -> TokenStream {
                 } else {
                     // In any other case it's a uniform
                     uniforms.push(quote! {
-                        mq::UniformDesc::new(#name, <#ty>::UNIFORM_FORMAT)
+                        miniquad::UniformDesc::new(#name, <#ty>::UNIFORM_FORMAT)
                     })
                 }
             },
@@ -61,7 +61,7 @@ pub fn derive_uniforms(input: TokenStream) -> TokenStream {
         impl ::mq_gfx::Uniforms for #ident {
             const TEXTURES: &[&str] = &[ #(#textures),* ];
             
-            fn uniforms() -> Vec<mq::UniformDesc> {
+            fn uniforms() -> Vec<miniquad::UniformDesc> {
                 vec![
                     #(#uniforms),*
                 ]
@@ -103,11 +103,11 @@ pub fn derive_uniforms(input: TokenStream) -> TokenStream {
 /// }
 /// 
 /// impl Vertex for MyVertex {
-///     const STEP_MODE: mq::VertexStep = mq::VertexStep::PerVertex;
+///     const STEP_MODE: miniquad::VertexStep = miniquad::VertexStep::PerVertex;
 /// 
-///     const ATTRIBUTES: &[mq::VertexAttribute] = &[
-///         mq::VertexAttribute::new("in_position", mq::VertexFormat::Float3),
-///         mq::VertexAttribute::new("in_color", mq::VertexFormat::Byte4),
+///     const ATTRIBUTES: &[miniquad::VertexAttribute] = &[
+///         miniquad::VertexAttribute::new("in_position", miniquad::VertexFormat::Float3),
+///         miniquad::VertexAttribute::new("in_color", miniquad::VertexFormat::Byte4),
 ///     ];
 /// }
 /// ```
@@ -142,7 +142,7 @@ pub fn derive_vertex(input: TokenStream) -> TokenStream {
     let mut vertex_attrs = Vec::new();
     for (name, ty) in vertex.field_names().into_iter().zip(vertex.field_types()) {
         vertex_attrs.push(quote! {
-            mq::VertexAttribute::new(#name, <#ty>::VERTEX_FORMAT)
+            miniquad::VertexAttribute::new(#name, <#ty>::VERTEX_FORMAT)
         });
     }
 
@@ -150,9 +150,9 @@ pub fn derive_vertex(input: TokenStream) -> TokenStream {
         use ::mq_gfx::AsVertexFormat as _AsVertexFormat;
 
         impl ::mq_gfx::Vertex for #ident {
-            const STEP_MODE: mq::VertexStep = mq::VertexStep::#step_mode;
+            const STEP_MODE: miniquad::VertexStep = miniquad::VertexStep::#step_mode;
             
-            const ATTRIBUTES: &[mq::VertexAttribute] = &[
+            const ATTRIBUTES: &[miniquad::VertexAttribute] = &[
                 #(#vertex_attrs),*
             ];
         }

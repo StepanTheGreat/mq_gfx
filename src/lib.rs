@@ -1,4 +1,4 @@
-pub extern crate miniquad as mq;
+extern crate miniquad as mq;
 
 use crossbeam::channel::{Sender, Receiver};
 use std::cell::{RefCell, RefMut};
