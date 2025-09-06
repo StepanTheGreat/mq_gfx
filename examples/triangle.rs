@@ -4,7 +4,8 @@ use miniquad as mq;
 
 use miniquad::conf::Conf;
 use mq_gfx::{
-    Bindings, Buffer, BufferInit, DynMeshCPU, GraphicsContext, Pipeline, Uniforms, Vertex, make_mesh
+    Bindings, Buffer, BufferInit, DynMeshCPU, GraphicsContext, Pipeline, Uniforms, Vertex,
+    make_mesh,
 };
 
 #[repr(C)]
@@ -12,16 +13,13 @@ use mq_gfx::{
 #[step_mode(per_vertex)]
 struct MyVertex {
     position: [f32; 2],
-    color: [f32; 3]
+    color: [f32; 3],
 }
 
 impl MyVertex {
     /// We will create this constructor to simplify making a triangle using the [make_mesh] macro
     fn new(position: [f32; 2], color: [f32; 3]) -> Self {
-        Self {
-            position,
-            color
-        }
+        Self { position, color }
     }
 }
 
@@ -59,14 +57,12 @@ fn triangle_mesh(size: f32) -> DynMeshCPU<MyVertex> {
     make_mesh!(
         // Our vertex type
         MyVertex,
-
         // Our verticies
         [
             ([0.0, size], [1.0, 0.0, 0.0]),
             ([-size, -size], [0.0, 1.0, 0.0]),
             ([size, -size], [0.0, 0.0, 1.0])
         ],
-
         // Our indices
         [0, 1, 2]
     )
@@ -76,9 +72,9 @@ fn triangle_mesh(size: f32) -> DynMeshCPU<MyVertex> {
 struct TriangleApp {
     gfx: GraphicsContext,
     pipeline: Pipeline<MyVertex, MyUniforms>,
-    
+
     buffer_vert: Buffer<MyVertex>,
-    buffer_ind: Buffer<u32>
+    buffer_ind: Buffer<u32>,
 }
 
 impl TriangleApp {
@@ -96,29 +92,28 @@ impl TriangleApp {
 
         // Create and initialize an immutable vertex buffer with the vertices of our mesh
         let buffer_vert = gfx.make_buffer(
-            mq::BufferUsage::Immutable, 
-            BufferInit::WithData(mesh.get_vertices())
+            mq::BufferUsage::Immutable,
+            BufferInit::WithData(mesh.get_vertices()),
         );
 
         // Same thing, but for the indices of our mesh
         let buffer_ind = gfx.make_buffer(
-            mq::BufferUsage::Immutable, 
-            BufferInit::WithData(mesh.get_indices())
+            mq::BufferUsage::Immutable,
+            BufferInit::WithData(mesh.get_indices()),
         );
 
         Self {
             gfx,
             pipeline,
-            
+
             buffer_vert,
-            buffer_ind
+            buffer_ind,
         }
     }
 }
 
 impl mq::EventHandler for TriangleApp {
     fn draw(&mut self) {
-
         // Clear the screen
         self.gfx.clear(Some((0.0, 0.0, 0.0, 1.0)), None, None);
 
@@ -136,16 +131,16 @@ impl mq::EventHandler for TriangleApp {
 
         // Begin the render pass
         self.gfx.begin_render_pass(&rpass);
-        
+
         // Apply our pipeline
         self.gfx.apply_pipeline(&rpass, &self.pipeline);
-        
+
         // Apply our bindings
         self.gfx.apply_bindings(&rpass, &bindings);
 
         // Even though we don't have any uniforms - it's important to still set them
         self.gfx.apply_uniforms(&rpass, &MyUniforms);
-        
+
         // Finally, draw
         self.gfx.draw(&rpass, 0, 3, None);
 
@@ -163,8 +158,7 @@ impl mq::EventHandler for TriangleApp {
 }
 
 fn main() {
-    mq::start(
-        Conf::default(), 
-        || Box::new(TriangleApp::new(mq::window::new_rendering_backend()))
-    );
+    mq::start(Conf::default(), || {
+        Box::new(TriangleApp::new(mq::window::new_rendering_backend()))
+    });
 }

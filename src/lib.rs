@@ -1,6 +1,6 @@
 extern crate miniquad as mq;
 
-use crossbeam::channel::{Sender, Receiver};
+use crossbeam::channel::{Receiver, Sender};
 use std::cell::{RefCell, RefMut};
 
 mod objects;
@@ -43,7 +43,12 @@ impl GraphicsContext {
     }
 
     /// Clear the current frame
-    pub fn clear(&self, color: Option<(f32, f32, f32, f32)>, depth: Option<f32>, stencil: Option<i32>) {
+    pub fn clear(
+        &self,
+        color: Option<(f32, f32, f32, f32)>,
+        depth: Option<f32>,
+        stencil: Option<i32>,
+    ) {
         self.backend_mut().clear(color, depth, stencil);
     }
 
@@ -102,7 +107,10 @@ impl GraphicsContext {
     }
 
     /// Create and compile a new shader from the provided Metal shader source
-    pub fn make_shader_metal<U: Uniforms>(&self, program: &str) -> Result<Shader<U>, mq::ShaderError> {
+    pub fn make_shader_metal<U: Uniforms>(
+        &self,
+        program: &str,
+    ) -> Result<Shader<U>, mq::ShaderError> {
         Shader::new(
             &mut *self.backend_mut(),
             self.cleanup_sender.clone(),
@@ -143,7 +151,12 @@ impl GraphicsContext {
     }
 
     /// Update the provided texture either fully or partially with the provided data
-    pub fn texture_update(&self, texture: &mut Texture, data: &[u8], rect: Option<(u32, u32, u32, u32)>) {
+    pub fn texture_update(
+        &self,
+        texture: &mut Texture,
+        data: &[u8],
+        rect: Option<(u32, u32, u32, u32)>,
+    ) {
         texture.update(&mut *self.backend_mut(), data, rect);
     }
 
@@ -194,7 +207,7 @@ impl GraphicsContext {
     }
 
     /// Perform a drawing operation on the provided render pass.
-    /// 
+    ///
     /// Make sure to use [GraphicsContext::end_render_pass] when you're done entirely (i.e. finished drawing everything)
     pub fn draw<V: Vertex, U: Uniforms>(
         &self,
@@ -218,8 +231,8 @@ impl GraphicsContext {
         self.backend_mut().end_render_pass();
     }
 
-    /// Get the underlying backend object reference. 
-    /// 
+    /// Get the underlying backend object reference.
+    ///
     /// Usually you should avoid it and instead use the API provided here, since this will borrow the current context
     /// mutably and disallow any other operations
     pub fn get_backend(&self) -> RefMut<'_, dyn mq::RenderingBackend + 'static> {

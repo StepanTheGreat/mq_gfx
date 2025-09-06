@@ -502,7 +502,7 @@ impl<V: Vertex> DynMeshGPU<V> {
             index_elements,
         }
     }
-    
+
     /// Get the vertex buffer of this GPU mesh
     pub fn get_vertex_buffer(&self) -> &Buffer<V> {
         &self.vertex_buffer
@@ -940,7 +940,7 @@ pub enum RenderTarget<'a> {
 
 /// Bindings is a structure that contains **bound** vertex buffer, index buffer and textures in different slots. It's required to
 /// use this structure when rendering.
-/// 
+///
 /// Note that you can absolutely reuse this structure, as this will result in less heap allocations for texture slots
 pub struct Bindings<V: Vertex, U: Uniforms> {
     vertex_buffer: Option<MqBuffer>,
@@ -1018,9 +1018,7 @@ impl<V: Vertex, U: Uniforms> Bindings<V, U> {
             .map(|(ind, texture)| {
                 *texture
                     .as_ref()
-                    .unwrap_or_else(|| {
-                        panic!("Texture {ind} ({}) not supplied", U::TEXTURES[ind])
-                    })
+                    .unwrap_or_else(|| panic!("Texture {ind} ({}) not supplied", U::TEXTURES[ind]))
                     .0
             })
             .collect();
@@ -1092,7 +1090,10 @@ impl<V: Vertex, U: Uniforms> RenderPass<V, U> {
     /// This render pass has bindings specified
     pub(super) fn mark_has_bindings(&self) {
         self.assert_has_started();
-        assert!(self.has_pipeline.get(), "Can't apply bindings without first applying the pipeline");
+        assert!(
+            self.has_pipeline.get(),
+            "Can't apply bindings without first applying the pipeline"
+        );
 
         self.has_bindings.set(true);
     }
@@ -1100,7 +1101,10 @@ impl<V: Vertex, U: Uniforms> RenderPass<V, U> {
     /// This render pass has uniforms specified
     pub(super) fn mark_has_uniforms(&self) {
         self.assert_has_started();
-        assert!(self.has_pipeline.get(), "Can't apply uniforms without first applying the pipeline");
+        assert!(
+            self.has_pipeline.get(),
+            "Can't apply uniforms without first applying the pipeline"
+        );
 
         self.has_uniforms.set(true);
     }
