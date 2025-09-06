@@ -1,0 +1,17 @@
+[package]
+name = "mq_gfx"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+crossbeam = "0.8.4"
+miniquad = "0.4.8"
+
+macros = {path = "./macros"}
+bytemuck = "1.23.2"
+
+[dev-dependencies]
+bytemuck = {version = "1.23.2", features = ["derive"]}
