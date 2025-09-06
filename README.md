@@ -7,16 +7,11 @@ objects and much more. This in turn produces much more expressive, shorter and l
 Check out the examples directory to understand how to use this crate.
 
 
-## Some notes
-When specifying custom GPU structures (vertices or uniforms), this crate requires the use of `bytemuck`. 
-For now this project doesn't export its own `bytemuck` dependency, 
-so you must choose the one that matches the version of this crate's yourself (using `cargo tree` for example)
-
-
 ## Compatibility table
-| mq_gfx version | miniquad version |
-| -------------- | ---------------- |
-| 0.1.0          | 0.4.8            | 
+| mq_gfx version | miniquad version | bytemuck version |
+| -------------- | ---------------- | ---------------- |
+| 0.1.0          | 0.4.8            | 1.23.2           |
+
 
 ## Licensing
 This crate is licensed under both MIT and Apache-2.0, under your choice.
